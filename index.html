@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zorix App Store</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #070b16;
+      color: white;
+    }
+
+    header {
+      padding: 50px 20px 35px;
+      text-align: center;
+      background: radial-gradient(circle at top, #2563eb 0%, #0f172a 45%, #070b16 100%);
+    }
+
+    .logo {
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4, #14b8a6);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      color: #cbd5e1;
+      font-size: 17px;
+    }
+
+    .container {
+      width: min(1100px, 92vw);
+      margin: 30px auto;
+    }
+
+    .search {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid #1e293b;
+      background: #0f172a;
+      color: white;
+      font-size: 16px;
+      outline: none;
+      margin-bottom: 25px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .app {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #1e293b;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.25);
+      transition: .2s;
+    }
+
+    .app:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+    }
+
+    .icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #2563eb, #06b6d4, #14b8a6);
+      margin-bottom: 14px;
+    }
+
+    .app h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .app p {
+      color: #94a3b8;
+      line-height: 1.5;
+      min-height: 48px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 13px 15px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      padding: 35px 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Zorix Store</div>
+  <div class="subtitle">你的应用、工具、AI、网页项目发布中心</div>
+</header>
+
+<main class="container">
+  <input class="search" id="search" placeholder="搜索应用..." />
+
+  <div class="grid" id="apps">
+    <div class="app" data-name="Zorix Platform">
+      <div class="icon">§</div>
+      <h2>Zorix Platform</h2>
+      <p>AI 聊天、模型选择、终端 Agent、开发者工具。</p>
+      <div class="meta">版本 1.0.0 · Web App</div>
+      <a class="btn" href="#" onclick="alert('下载功能稍后开放')">获取</a>
+    </div>
+
+    <div class="app" data-name="Zorix CLI">
+      <div class="icon">CLI</div>
+      <h2>Zorix CLI</h2>
+      <p>Termux / Debian 可用的 Zorix 命令行工具。</p>
+      <div class="meta">版本 1.4.0 · Debian Package</div>
+      <a class="btn" href="#" onclick="alert('这里可以换成 GitHub Release 下载链接')">下载</a>
+    </div>
+
+    <div class="app" data-name="Zorix Browser">
+      <div class="icon">🌐</div>
+      <h2>Zorix Browser</h2>
+      <p>轻量浏览器与搜索 API 工具，适合 Termux 和服务器。</p>
+      <div class="meta">版本 1.1 · Tool</div>
+      <a class="btn" href="#" onclick="alert('下载功能稍后开放')">获取</a>
+    </div>
+
+    <div class="app" data-name="Zorix OS">
+      <div class="icon">OS</div>
+      <h2>Zorix OS</h2>
+      <p>基于 Linux / Termux / KDE 思路的实验系统项目。</p>
+      <div class="meta">Preview · System</div>
+      <a class="btn" href="#" onclick="alert('预览版本暂未开放')">预览</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 Zorix · Powered by GitHub Pages
+</footer>
+
+<script>
+  const search = document.getElementById("search");
+  const apps = document.querySelectorAll(".app");
+
+  search.addEventListener("input", () => {
+    const q = search.value.toLowerCase();
+    apps.forEach(app => {
+      const name = app.dataset.name.toLowerCase();
+      app.style.display = name.includes(q) ? "block" : "none";
+    });
+  });
+</script>
+
+</body>
+</html>
